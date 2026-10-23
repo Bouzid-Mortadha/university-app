@@ -1,36 +1,79 @@
-import Image from "./assets/image.jpg";
-import './App.css'
-const student = "mortadha bouzid";
-const email = "mortadabouzid11@gmail.com";
-const telephone = 21886400;
-const filiere = "genie logiciel et systeme d informatique";
-const groupe = "glsi D";
-const ville = "mahdia";
-const image = Image;
+import img1 from "./assets/image.jpg";
+import img2 from "./assets/OIP.webp";
+import img3 from "./assets/image3.avif";
+import Header from "./components/Header.jsx";
+import Navbar from "./components/Navbar.jsx";
+import StudentCard from "./components/StudentCard.jsx";
+import Footer from "./components/Footer.jsx";
+import "./App.css";
 
-// const etudiant = {
-//   nom: "",
-//   prenom: ""
-// };
+const students = [
+  {
+    id: 1,
+    nom: "mortadha bouzid",
+    email: "mortadha@gmail.com",
+    tel: "21886400",
+    filiere: "Génie logiciel et systèmes d'information",
+    annee: "2026/2027",
+    groupe: "GLSI2B",
+    ville: "Mahdia",
+    image: img1
+  },
+  {
+    id: 2,
+    nom: "Salima Boubaker",
+    email: "slim.boubaker@example.com",
+    tel: "20 111 222",
+    filiere: "Informatique",
+    annee: "2026/2027",
+    groupe: "GLSI2B",
+    ville: "Mahdia",
+    image: img2,
+  },
+  {
+    id: 3,
+    nom: "Sarra Trabelsi",
+    email: "sarra.trabelsi@example.com",
+    tel: "21 333 444",
+    filiere: "Génie logiciel",
+    annee: "2026/2027",
+    groupe: "GLSI2B",
+    ville: "Sousse",
+    image: img3,
+  },
+];
 
 function App() {
   return (
-    <div>
-      <h1>
-        <strong>fiche etudiant</strong>
-      </h1>
+    <div className="app">
+      <Header />
+      <Navbar />
 
-      <img src={image} alt="image" />
+      <main className="container" id="etudiants">
+        <h2 className="section-title">Liste des étudiants</h2>
 
-      <p><strong>nom et prenom</strong> : {student}</p>
-      <p><strong>email</strong> : {email}</p>
-      <p><strong>telephone</strong> : {telephone}</p>
-      <p><strong>filiere</strong> : {filiere}</p>
-      <p><strong>annee d etude</strong> :</p>
-      <p><strong>groupe</strong> : {groupe}</p>
-      <p><strong>ville</strong> : {ville}</p>
+        <p className="section-description">
+          Année universitaire 2026/2027 — GLSI 2
+        </p>
 
-      <a href={`mailto:${email}`}>{"contacter"}</a>
+        <section className="students-list">
+          {students.map((student) => (
+            <StudentCard
+              key={student.id}
+              nom={student.nom}
+              email={student.email}
+              tel={student.tel}
+              filiere={student.filiere}
+              annee={student.annee}
+              groupe={student.groupe}
+              ville={student.ville}
+              image={student.image}
+            />
+          ))}
+        </section>
+      </main>
+
+      <Footer />
     </div>
   );
 }
