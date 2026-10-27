@@ -1,27 +1,72 @@
+import { useState } from "react";
 
-function StudentCard(props) {
+function StudentCard({
+  id,
+  nom,
+  email,
+  tel,
+  filiere,
+  annee,
+  groupe,
+  ville,
+  image,
+  onSupprimer,
+  onModifier,
+}) {
+  const [coordonneesVisibles, setCoordonneesVisibles] = useState(false);
+  const [enEdition, setEnEdition] = useState(false);
+  const [nouveauNom, setNouveauNom] = useState(nom);
+
+  function basculerCoordonnees() {
+    setCoordonneesVisibles(!coordonneesVisibles);
+  }
+
+  function enregistrer() {
+    if (nouveauNom.trim() === "") return;
+    onModifier(id, nouveauNom.trim());
+    setEnEdition(false);
+  }
+
   return (
-    <div className="container">
-      <div className="fiche">
-        <img src={props.image} alt="photo d'etudiant" className="student-image" />
-        <h3>Fiche étudiant</h3>
-        <strong>Nom  :</strong> {props.nom} <br/>
-        <strong>Prénom  :</strong> {props.prenom} <br/>
-        <strong>Email :</strong> {props.email}<br />
-        <strong>Téléphone :</strong> {props.telephone}<br/>
-        <strong>Filière :</strong> {props.filiere}<br/>
-        <strong>Année d'étude :</strong> {props.anne}<br/>
-        <strong>Groupe :</strong> {props.groupe}<br/>
-        <strong>Ville :</strong> {props.ville}<br/>
+    <div className="student-card">
+      <img src={image} alt={nom} className="student-img" />
+      <h3>Fiche étudiant</h3>
 
-        <a href={`mailto:${props.email}`} className="btn-contact">
-          <button>Contacter</button>
-          
-        </a>
+      {enEdition ? (
+        <p>
+          <input
+            value={nouveauNom}
+            onChange={(e) => setNouveauNom(e.target.value)}
+          />
+          <button onClick={enregistrer}>Enregistrer</button>
+          <button onClick={() => setEnEdition(false)}>Annuler</button>
+        </p>
+      ) : (
+        <p>Nom &amp; Prénom : {nom}</p>
+      )}
 
-      </div>
+      {coordonneesVisibles && (
+        <>
+          <p>Email : {email}</p>
+          <p>Téléphone : {tel}</p>
+        </>
+      )}
+
+      <p>Filière : {filiere}</p>
+      <p>Année : {annee}</p>
+      <p>Groupe : {groupe}</p>
+      <p>Ville : {ville}</p>
+
+      <button onClick={basculerCoordonnees}>
+        {coordonneesVisibles
+          ? "Masquer les coordonnées"
+          : "Afficher les coordonnées"}
+      </button>
+
+      <button onClick={() => setEnEdition(true)}>Modifier</button>
+      <button onClick={() => onSupprimer(id)}>Supprimer</button>
     </div>
-  )
+  );
 }
 
-export default StudentCard
+export default StudentCard;

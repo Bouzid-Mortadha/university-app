@@ -1,49 +1,84 @@
 import img1 from "./assets/image.jpg";
 import img2 from "./assets/OIP.webp";
 import img3 from "./assets/image3.avif";
+import image from "./assets/image.jpeg"
+import { useState } from "react";
 import Header from "./components/Header.jsx";
 import Navbar from "./components/Navbar.jsx";
 import StudentCard from "./components/StudentCard.jsx";
 import Footer from "./components/Footer.jsx";
 import "./App.css";
 
-const students = [
-  {
-    id: 1,
-    nom: "mortadha bouzid",
-    email: "mortadha@gmail.com",
-    tel: "21886400",
-    filiere: "Génie logiciel et systèmes d'information",
-    annee: "2026/2027",
-    groupe: "GLSI2B",
-    ville: "Mahdia",
-    image: img1
-  },
-  {
-    id: 2,
-    nom: "Salima Boubaker",
-    email: "slim.boubaker@example.com",
-    tel: "20 111 222",
-    filiere: "Informatique",
-    annee: "2026/2027",
-    groupe: "GLSI2B",
-    ville: "Mahdia",
-    image: img2,
-  },
-  {
-    id: 3,
-    nom: "Sarra Trabelsi",
-    email: "sarra.trabelsi@example.com",
-    tel: "21 333 444",
-    filiere: "Génie logiciel",
-    annee: "2026/2027",
-    groupe: "GLSI2B",
-    ville: "Sousse",
-    image: img3,
-  },
-];
-
 function App() {
+  const [students, setStudents] = useState([
+    {
+      id: 1,
+      nom: "Mortadha Bouzid",
+      email: "mortadha@gmail.com",
+      tel: "+216 27 438 803",
+      filiere: "Génie logiciel et systèmes d'information",
+      annee: "2026/2027",
+      groupe: "GLSI2B",
+      ville: "Mahdia",
+      image: img1,
+    },
+    {
+      id: 2,
+      nom: "Slim Boubaker",
+      email: "slim.boubaker@example.com",
+      tel: "+216 20 111 222",
+      filiere: "Informatique",
+      annee: "2026/2027",
+      groupe: "GLSI2B",
+      ville: "Mahdia",
+      image: img2,
+    },
+    {
+      id: 3,
+      nom: "Sarra Trabelsi",
+      email: "sarra.trabelsi@example.com",
+      tel: "+216 21 333 444",
+      filiere: "Génie logiciel",
+      annee: "2026/2027",
+      groupe: "GLSI2B",
+      ville: "Sousse",
+      image: img3,
+    },
+  ]);
+
+  const [filtre, setFiltre] = useState("");
+
+  function ajouterEtudiant() {
+    const nouvelEtudiant = {
+      id: Date.now(),
+      nom: "Yassine Ben Salem",
+      email: "yassine.bensalem@gmail.com",
+      tel: "+216 44 444 444",
+      filiere: "Génie logiciel et systèmes d'information",
+      annee: "2026/2027",
+      groupe: "GLSI1",
+      ville: "Sfax",
+      image: image,
+    };
+    setStudents([...students, nouvelEtudiant]);
+  }
+
+  function supprimerEtudiant(id) {
+    setStudents(students.filter((student) => student.id !== id));
+  }
+
+  function modifierNom(id, nouveauNom) {
+    setStudents(
+      students.map((student) =>
+        student.id === id ? { ...student, nom: nouveauNom } : student
+      )
+    );
+  }
+
+  const studentsFiltres = students.filter((student) =>
+    student.filiere.toLowerCase().includes(filtre.toLowerCase())
+  );
+
   return (
     <div className="app">
       <Header />
@@ -56,20 +91,38 @@ function App() {
           Année universitaire 2026/2027 — GLSI 2
         </p>
 
+        <div className="actions">
+          <button onClick={ajouterEtudiant}>+ Ajouter un étudiant</button>
+
+          <input
+            type="text"
+            placeholder="Filtrer par filière..."
+            value={filtre}
+            onChange={(e) => setFiltre(e.target.value)}
+          />
+        </div>
+
         <section className="students-list">
-          {students.map((student) => (
-            <StudentCard
-              key={student.id}
-              nom={student.nom}
-              email={student.email}
-              tel={student.tel}
-              filiere={student.filiere}
-              annee={student.annee}
-              groupe={student.groupe}
-              ville={student.ville}
-              image={student.image}
-            />
-          ))}
+          {studentsFiltres.length === 0 ? (
+            <p>Aucun étudiant trouvé.</p>
+          ) : (
+            studentsFiltres.map((student) => (
+              <StudentCard
+                key={student.id}
+                id={student.id}
+                nom={student.nom}
+                email={student.email}
+                tel={student.tel}
+                filiere={student.filiere}
+                annee={student.annee}
+                groupe={student.groupe}
+                ville={student.ville}
+                image={student.image}
+                onSupprimer={supprimerEtudiant}
+                onModifier={modifierNom}
+              />
+            ))
+          )}
         </section>
       </main>
 
